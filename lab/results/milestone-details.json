@@ -1,0 +1,106 @@
+{
+  "m1": {
+    "batch_shipment_ids": [
+      "LX-1001",
+      "LX-1002",
+      "LX-1003",
+      "LX-1004",
+      "LX-1005",
+      "LX-1006",
+      "LX-1007",
+      "LX-1008",
+      "LX-HOP-001"
+    ],
+    "batch_saw_delete": false,
+    "batch_saw_intermediate_failed": false,
+    "cdc_delete_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": {
+          "op": "d",
+          "lsn": 14,
+          "ts_ms": 1764664000000,
+          "before": {
+            "cod_amount_vnd": 1500000,
+            "depot_id": "HN-CG",
+            "shipment_id": "LX-DEL-001",
+            "status": "CREATED",
+            "updated_at_ms": 1764657900000
+          },
+          "after": null,
+          "source": {
+            "db": "logix_ops",
+            "table": "cod_shipments"
+          }
+        }
+      }
+    ],
+    "tombstone_events": [
+      {
+        "key": "LX-DEL-001",
+        "value": null
+      }
+    ],
+    "cdc_hop_statuses": [
+      "CREATED",
+      "IN_TRANSIT",
+      "DELIVERY_FAILED",
+      "COD_COLLECTED"
+    ]
+  },
+  "m2": {
+    "committed": true,
+    "orders_after_commit": 1,
+    "outbox_after_commit": 1,
+    "failure_raised": true,
+    "orders_after_rollback": 0,
+    "outbox_after_rollback": 0,
+    "routed_topic": "logix.outbox.event.Shipment",
+    "routed_key": "LX-REPORT-01",
+    "routed_headers": {
+      "event_id": "evt-report-01",
+      "event_type": "ShipmentCreated"
+    }
+  },
+  "m4": {
+    "lag_while_paused_bytes": 50918,
+    "alert_triggered": true,
+    "lag_after_heartbeat_bytes": 0,
+    "retained_wal_after_drop_bytes": 0
+  },
+  "m5": {
+    "v1_baseline": {
+      "compatible": true,
+      "registered_version": 1,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "v2_additive_with_default": {
+      "compatible": true,
+      "registered_version": 2,
+      "breaking_fields": [],
+      "reasons": []
+    },
+    "v3_breaking_required_no_default": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "customs_clearance_code"
+      ],
+      "reasons": [
+        "New required field 'customs_clearance_code' has no default for old records"
+      ]
+    },
+    "v4_breaking_type_change": {
+      "compatible": false,
+      "registered_version": null,
+      "breaking_fields": [
+        "cod_amount_vnd"
+      ],
+      "reasons": [
+        "Field 'cod_amount_vnd' changes type from 'int' to 'string'"
+      ]
+    },
+    "registered_versions_count": 2
+  }
+}

@@ -1,0 +1,7 @@
+=== LAB 18 Smoke Run ===
+[M1 Delete Visibility]  batch_saw_delete=False | tombstones=1
+[M2 Outbox Atomic]      committed=True
+[M3 Crash & Replay]     merge_matches_golden=True | append_corrupted=True
+[M4 Slot Hygiene]       alert_triggered=True | lag_after_hb=0
+[M5 Schema BACKWARD]    v1_compatible=True
+Smoke run completed. Run the autograder and edge tests to verify all milestones.

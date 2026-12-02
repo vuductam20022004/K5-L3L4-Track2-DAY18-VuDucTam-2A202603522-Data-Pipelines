@@ -1,0 +1,17 @@
+{
+  "golden_count": 5,
+  "golden_total_cod_vnd": 2650000,
+  "golden_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+  "merge_count": 5,
+  "merge_total_cod_vnd": 2650000,
+  "merge_sha256": "f5f296713454475e004e49ab7498628792136ceb80a7d33386b326610398fa56",
+  "append_baseline_count": 12,
+  "append_baseline_total_cod_vnd": 7850000,
+  "append_baseline_sha256": "36500a95a427a657bf933683aac3d732066c0058c726718eccfc95d3eb9b17a9",
+  "append_count": 16,
+  "append_total_cod_vnd": 10900000,
+  "append_sha256": "dee53df504e0ee3aac0a9cf1693b59cbd8e6546148a0b3c4fa2dfb324e94b65b",
+  "merge_matches_golden": true,
+  "append_corrupted": true,
+  "replay_extra_rows": 4
+}
